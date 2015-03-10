@@ -1,0 +1,26 @@
+# Welcome to the xbee-api-java wiki!
+
+This library is a simple java parser for XBee API messages.  It has few dependencies, and doesn't deal with the origin of the byte stream, allowing you to use anything you want - JSSC, RXTX, or 'cat /dev/ttyUSB0'.  You feed bytes in either one or more at a time.  Or, for performance, you can feed in entire byte buffers at a time.  Once a complete message becomes available you'll receive it as a callback through one or more listeners that you register.
+
+The basic usage is like this:
+
+    XbeeMessageParser parser = new XbeeMessageParser();
+
+    XbeeMessageListener<XbeeExplicitRxMessage> messageListener = new XbeeMessageListener<>() {
+        @Override
+        public void onXbeeMessage(Object sender, XbeeExplicitRxMessagemessage) {
+            System.out.println("Got a message with frame type " + message.getRawFrameType();
+        }
+    }
+
+    parser.addListener( XbeeMessageType.EXPLICIT_RX, messageListener );
+
+    while( byte b = readFromYourSerialPort ) {
+        parser.byteIn( b );  /* can also use bytesIn */
+    };
+
+You can add listeners for specific message types as well, but there aren't too many yet.  I am still working on the interface that lets you specify these messages in a way that will make the library user-extensible (so you will be able to add custom frame types in the future, but not now).
+
+## Limitations
+* I only plan to support API mode 2 using escapes.  This is described [Here](http://www.digi.com/support/kbase/kbaseresultdetl?id=2199) including some of the justification.  I'm running this code on small hardware (like beaglebones) whose serial ports occasionally choke.  I'm a big believer in using dedicated flags with escaping to delineate message boundaries - not just byte counting.  So make sure your radio is in AP=2 mode, or else any message that has a magical control character in it is not going to parse.
+
