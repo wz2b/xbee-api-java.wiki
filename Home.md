@@ -22,7 +22,7 @@ The basic usage is like this:
 You can add listeners for specific message types as well, but there aren't too many yet.  I am still working on the interface that lets you specify these messages in a way that will make the library user-extensible (so you will be able to add custom frame types in the future, but not now).
 
 ## Limitations, Philosophies, and other notes
-* I only plan to support API mode 2 using escapes.  This is described [Here](http://www.digi.com/support/kbase/kbaseresultdetl?id=2199) including some of the justification.  I'm running this code on small hardware (like beaglebones) whose serial ports occasionally choke.  I'm a big believer in using dedicated flags with escaping to delineate message boundaries - not just byte counting.  So make sure your radio is in AP=2 mode, or else any message that has a magical control character in it is not going to parse.
+* I only plan to support [API mode 2] (http://www.digi.com/support/kbase/kbaseresultdetl?id=2199) which uses a dedicated message start flag and escapes.  I'm running this code on small hardware (like beaglebones) whose serial ports occasionally choke or overfow.  I'm a big believer in using dedicated flags with escaping to delineate message boundaries - not just byte counting and a relatively weak checksum algorithm.  So make sure your radio is in AP=2 mode, or else any message that has a magical control character in it is not going to parse.
 * I plan to use the [semver] (http://semver.org/) versioning scheme
   * MAJOR revisions MAY break the API (but might just enhance it)
   * MINOR revisions may ADD to the API but won't break it
