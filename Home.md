@@ -29,3 +29,5 @@ You can add listeners for specific message types as well, but there aren't too m
   * MINOR revisions may ADD to the API but won't break it
   * PATCH revisions will be reserved for bug fixes only
 
+# Help me!
+The Xbee radio has a lot of different messages.  I'm going to try to implement as many of the core ones as I can, but I probably will only implement specific AT commands as I need them.  I would like to have as complete a set as possible.  If you want to contribute, please do - fork this project, try to follow my patterns, then submit a pull request.  If you have any questions do not hesitate to ask.
